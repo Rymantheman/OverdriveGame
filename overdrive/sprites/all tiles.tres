@@ -2167,5 +2167,7 @@ separation = Vector2i(1, 1)
 48:21/0 = 0
 
 [resource]
+physics_layer_0/collision_layer = 1
+navigation_layer_0/layers = 1
 sources/0 = SubResource("TileSetAtlasSource_e7mow")
 sources/1 = SubResource("TileSetAtlasSource_2uk80")
