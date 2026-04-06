@@ -30,6 +30,7 @@ func _physics_process(delta: float) -> void:
 			tmpBullet.velocity = Vector2(1, 0).rotated(position.angle_to_point(player_ref.position)) * 300
 			tmpBullet.team = team
 			tmpBullet.damage = 10
+			tmpBullet.modulate = Color(255, 0, 0)
 			get_parent().add_child(tmpBullet)
 		
 		if health <= 0:
