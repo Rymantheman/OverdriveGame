@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://doabi0wfe8lmv"]
+
+[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://djd1h7w3hfdnf" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(425, 0, 17, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i3pqv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}],
+"loop": true,
+"name": &"This is it for now",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4flbx"]
+radius = 4.0
+height = 12.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
+radius = 5.0
+height = 14.0
+
+[node name="Player" type="CharacterBody2D" unique_id=978757114]
+script = ExtResource("1_onrkg")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=959754998]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_i3pqv")
+animation = &"This is it for now"
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=526328803]
+shape = SubResource("CapsuleShape2D_4flbx")
+
+[node name="Player Hitbox" type="Area2D" parent="." unique_id=1141880827]
+collision_layer = 2
+collision_mask = 2
+
+[node name="PlayerHitboxBox" type="CollisionShape2D" parent="Player Hitbox" unique_id=531252712]
+shape = SubResource("CapsuleShape2D_onrkg")

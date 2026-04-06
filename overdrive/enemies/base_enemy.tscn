@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dvis4jeuiquf1"]
+
+[ext_resource type="Script" uid="uid://d2eco7bpu60us" path="res://enemies/base_enemy.gd" id="1_bfj6p"]
+[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="2_b5ht1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xens1"]
+atlas = ExtResource("2_b5ht1")
+region = Rect2(442, 153, 17, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_35jd6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xens1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bfj6p"]
+radius = 4.0
+height = 12.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b5ht1"]
+radius = 5.0
+height = 14.0
+
+[node name="BaseEnemy" type="CharacterBody2D" unique_id=308197948]
+script = ExtResource("1_bfj6p")
+
+[node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=509255576]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_35jd6")
+
+[node name="EnemyCollision" type="CollisionShape2D" parent="." unique_id=281844193]
+shape = SubResource("CapsuleShape2D_bfj6p")
+
+[node name="EnemyHitbox" type="Area2D" parent="." unique_id=884374635]
+collision_layer = 2
+collision_mask = 2
+
+[node name="EnemyHitboxBox" type="CollisionShape2D" parent="EnemyHitbox" unique_id=957193232]
+shape = SubResource("CapsuleShape2D_b5ht1")

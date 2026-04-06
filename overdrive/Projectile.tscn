@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dm0ipciqq2okn"]
+
+[ext_resource type="Script" uid="uid://dthllvm3l5qxm" path="res://projectile.gd" id="1_e7peq"]
+[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="1_t7eop"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7peq"]
+atlas = ExtResource("1_t7eop")
+region = Rect2(408, 187, 17, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1cf02"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e7peq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t7eop"]
+radius = 1.0
+height = 16.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e7peq"]
+radius = 2.0
+height = 18.0
+
+[node name="Projectile" type="CharacterBody2D" unique_id=260486896 groups=["projectile"]]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_e7peq")
+
+[node name="ProjectileSprite" type="AnimatedSprite2D" parent="." unique_id=716302166]
+texture_filter = 1
+rotation = 2.3561945
+sprite_frames = SubResource("SpriteFrames_1cf02")
+
+[node name="ProjectileCollision" type="CollisionShape2D" parent="." unique_id=1593282016]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_t7eop")
+
+[node name="ProjectileHitbox" type="Area2D" parent="." unique_id=61963831]
+collision_layer = 2
+collision_mask = 2
+
+[node name="ProjectileHitboxBox" type="CollisionShape2D" parent="ProjectileHitbox" unique_id=675162873]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_e7peq")
+
+[connection signal="area_entered" from="ProjectileHitbox" to="." method="_on_projectile_hitbox_area_entered"]
