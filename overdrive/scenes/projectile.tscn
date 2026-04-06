@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dm0ipciqq2okn"]
 
-[ext_resource type="Script" uid="uid://dthllvm3l5qxm" path="res://projectile.gd" id="1_e7peq"]
+[ext_resource type="Script" uid="uid://dthllvm3l5qxm" path="res://scripts/projectile.gd" id="1_e7peq"]
 [ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="1_t7eop"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e7peq"]

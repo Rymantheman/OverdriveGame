@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bb5s4o23yc8iu"]
+
+[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="1_p4laf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1acca"]
+atlas = ExtResource("1_p4laf")
+region = Rect2(562.707, 171.80215, 12.619629, 12.50795)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iwpdf"]
+size = Vector2(9.192389, 9.192389)
+
+[node name="Powerups" type="Area2D" unique_id=1991021440]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1967121597]
+modulate = Color(2.552633, 18.892157, 18.892157, 1)
+texture = SubResource("AtlasTexture_1acca")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=697619350]
+position = Vector2(0, 0.50000024)
+rotation = 0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_iwpdf")

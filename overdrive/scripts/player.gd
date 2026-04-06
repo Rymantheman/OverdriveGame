@@ -6,7 +6,7 @@ var SPEED = 200
 
 var team = "player"
 
-var bullet = preload("res://Projectile.tscn")
+var bullet = preload("res://scenes/projectile.tscn")
 
 #Not Implemented Yet
 var rock_speed = 0.05

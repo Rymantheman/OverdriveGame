@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://doabi0wfe8lmv"]
 
 [ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="1_4flbx"]
-[ext_resource type="Script" uid="uid://djd1h7w3hfdnf" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://djd1h7w3hfdnf" path="res://scripts/player.gd" id="1_onrkg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
 atlas = ExtResource("1_4flbx")
