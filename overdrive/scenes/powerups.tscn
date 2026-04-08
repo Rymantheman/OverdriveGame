@@ -1,22 +1,30 @@
 [gd_scene format=3 uid="uid://bb5s4o23yc8iu"]
 
+[ext_resource type="Script" uid="uid://byi8sid8f83nn" path="res://scripts/powerups.gd" id="1_4eg47"]
 [ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="1_p4laf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1acca"]
 atlas = ExtResource("1_p4laf")
-region = Rect2(562.707, 171.80215, 12.619629, 12.50795)
+region = Rect2(580, 172, 12, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iwpdf"]
-size = Vector2(9.192389, 9.192389)
+size = Vector2(9.1923895, 9.192389)
 
 [node name="Powerups" type="Area2D" unique_id=1991021440]
+script = ExtResource("1_4eg47")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1967121597]
 modulate = Color(2.552633, 18.892157, 18.892157, 1)
+texture_filter = 1
 texture = SubResource("AtlasTexture_1acca")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=697619350]
-position = Vector2(0, 0.50000024)
+position = Vector2(0.24999991, 0.24999997)
 rotation = 0.7853982
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_iwpdf")
+
+[node name="Timer" type="Timer" parent="." unique_id=890373805]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -8,7 +8,7 @@ var team = "player"
 
 var bullet = preload("res://scenes/projectile.tscn")
 
-#Not Implemented Yet
+# Not Implemented Yet
 var rock_speed = 0.05
 var max_rock = 0.2
 var cur_rock = 0.0
@@ -18,8 +18,6 @@ var rock_dir = 1
 func _ready() -> void:
 	pass # Replace with function body.
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
@@ -47,3 +45,6 @@ func _physics_process(delta: float) -> void:
 		vel[0] += 1
 	velocity = Vector2(vel.normalized()[0] * SPEED, vel.normalized()[1] * SPEED)
 	move_and_slide()
+
+func apply_powerup():
+	print("Powerup applied")

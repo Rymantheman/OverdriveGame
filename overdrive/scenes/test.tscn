@@ -1,10 +1,11 @@
 [gd_scene format=4 uid="uid://bsswcov7eanvc"]
 
-[ext_resource type="Script" uid="uid://bshmofsraebxw" path="res://scripts/spawner.gd" id="1_bl13t"]
+[ext_resource type="Script" uid="uid://dq1lvosjukdbq" path="res://scenes/spawner.gd" id="1_74lek"]
 [ext_resource type="TileSet" uid="uid://o85pen8i48jt" path="res://sprites/all tiles.tres" id="2_iyx0m"]
+[ext_resource type="PackedScene" uid="uid://doabi0wfe8lmv" path="res://scenes/player.tscn" id="3_iyx0m"]
 
 [node name="Test" type="Node2D" unique_id=2118608225]
-script = ExtResource("1_bl13t")
+script = ExtResource("1_74lek")
 
 [node name="TmpWorld" type="TileMapLayer" parent="." unique_id=247594680]
 texture_filter = 1
@@ -17,6 +18,10 @@ tile_map_data = PackedByteArray("AAAZABEAAQAPAAUAAAAgABEAAQAPAAUAABAaABEAAQAQAAU
 tile_set = ExtResource("2_iyx0m")
 
 [node name="Timer" type="Timer" parent="." unique_id=344831415]
+wait_time = 1.6829999999999998
 autostart = true
+
+[node name="Player" parent="." unique_id=978757114 instance=ExtResource("3_iyx0m")]
+position = Vector2(104, 84)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

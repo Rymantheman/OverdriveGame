@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dvis4jeuiquf1"]
 
-[ext_resource type="Script" uid="uid://d2eco7bpu60us" path="res://enemies/base_enemy.gd" id="1_bfj6p"]
-[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="2_b5ht1"]
+[ext_resource type="Script" uid="uid://d2eco7bpu60us" path="res://enemies/base_enemy.gd" id="1_sw3va"]
+[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="2_2kb2m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xens1"]
-atlas = ExtResource("2_b5ht1")
+atlas = ExtResource("2_2kb2m")
 region = Rect2(442, 153, 17, 17)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_35jd6"]
@@ -27,7 +27,7 @@ radius = 5.0
 height = 14.0
 
 [node name="BaseEnemy" type="CharacterBody2D" unique_id=308197948]
-script = ExtResource("1_bfj6p")
+script = ExtResource("1_sw3va")
 
 [node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=509255576]
 texture_filter = 1
