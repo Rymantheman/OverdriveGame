@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bsswcov7eanvc"]
 
-[ext_resource type="Script" uid="uid://dq1lvosjukdbq" path="res://scenes/spawner.gd" id="1_74lek"]
+[ext_resource type="Script" uid="uid://dq1lvosjukdbq" path="res://scripts/spawner.gd" id="1_74lek"]
 [ext_resource type="TileSet" uid="uid://o85pen8i48jt" path="res://sprites/all tiles.tres" id="2_iyx0m"]
 [ext_resource type="PackedScene" uid="uid://doabi0wfe8lmv" path="res://scenes/player.tscn" id="3_iyx0m"]
 
@@ -18,7 +18,7 @@ tile_map_data = PackedByteArray("AAAZABEAAQAPAAUAAAAgABEAAQAPAAUAABAaABEAAQAQAAU
 tile_set = ExtResource("2_iyx0m")
 
 [node name="Timer" type="Timer" parent="." unique_id=344831415]
-wait_time = 1.6829999999999998
+wait_time = 2.0
 autostart = true
 
 [node name="Player" parent="." unique_id=978757114 instance=ExtResource("3_iyx0m")]

@@ -17,8 +17,9 @@ func _on_timer_timeout() -> void:
 	spawn_powerup(power_rand)
 	
 func spawn_powerup(power):
-	# TODO: Spawn at random location on screen
+	# TODO: Spawn at random location ON SCREEN
 	# TODO: Do not spawn on water or non-walkable blocks
+	# TODO: Give powerups a percent chance of spawning
 	
 	var x = randi() % 300
 	var y = randi() % 300
@@ -31,10 +32,11 @@ func spawn_powerup(power):
 	add_child(new_scene)
 	
 	# Change sprite to correct ones
+	# NOTE: In Powerup scene -> Sprite -> Texture -> Resource
+	#	Check "local to scene" to allow sprites to change 
+	#	without affecting the other instantiated scenes.
 	match power:
 		"overdrive":
-			print(new_scene.get_child(0))
-			print(new_scene.get_parent().get_child(-1).get_child(0).texture.region)
 			new_scene.get_child(0).texture.region = overdrive_region
 		"invincible":
 			new_scene.get_child(0).texture.region = invincible_region

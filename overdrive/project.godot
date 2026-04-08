@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 window/stretch/scale=2.0
 
+[global_group]
+
+projectile=""
+
 [input]
 
 Up={
