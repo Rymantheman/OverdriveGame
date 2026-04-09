@@ -6,7 +6,7 @@
 [sub_resource type="AtlasTexture" id="AtlasTexture_1acca"]
 resource_local_to_scene = true
 atlas = ExtResource("1_p4laf")
-region = Rect2(563, 172, 12, 12)
+region = Rect2(546, 172, 12, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iwpdf"]
 size = Vector2(9.1923895, 9.192389)
@@ -16,7 +16,7 @@ collision_mask = 7
 script = ExtResource("1_4eg47")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1967121597]
-modulate = Color(2.552633, 18.892157, 18.892157, 1)
+z_index = 5
 texture_filter = 1
 texture = SubResource("AtlasTexture_1acca")
 

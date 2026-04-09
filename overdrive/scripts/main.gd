@@ -2,7 +2,7 @@ extends Node2D
 
 var enemy_timer = 1.0
 
-var enemy = preload("res://enemies/base_enemy.tscn")
+var enemy = preload("res://scenes/base_enemy.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
