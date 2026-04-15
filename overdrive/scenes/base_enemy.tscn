@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvis4jeuiquf1"]
 
-[ext_resource type="Script" uid="uid://d2eco7bpu60us" path="res://scripts/base_enemy.gd" id="1_sw3va"]
+[ext_resource type="Script" path="res://enemies/base_enemy.gd" id="1_sw3va"]
 [ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="2_2kb2m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xens1"]
