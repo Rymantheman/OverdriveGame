@@ -15,6 +15,12 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
 agent_radius = 0.0
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_3cqjx"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_e7mow"]
 vertices = PackedVector2Array(8, 8, -5.15625, 8, -4.9140625, -5.15625, 8, -5.2421875)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
@@ -177,6 +183,18 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 5.1574974, -8, 5.1574974, 5.238718, -8, 5.238718)])
 agent_radius = 0.0
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_k537a"]
+vertices = PackedVector2Array(8, -8, 8, 5, 5, 5, -8, -8, -8, 8, 5, 8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 3, 2, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 5, 5, 5, 5, 8, -8, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_20kea"]
+vertices = PackedVector2Array(5, -5, 8, -5, 8, 8, -8, 8, -8, -8, 5, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(0, 3, 4, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 5, -8, 5, -5, 8, -5, 8, 8, -8, 8)])
+agent_radius = 0.0
+
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_dd21g"]
 vertices = PackedVector2Array(8, -5.2421875, 8, 8, -8, 8, -8, -5.3203125)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
@@ -195,6 +213,18 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 5.238718, -8, 5.238718)])
 agent_radius = 0.0
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_fdrt4"]
+vertices = PackedVector2Array(8, -8, 8, 8, -5, 8, -5, 5, -8, -8, -8, 5)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 0, 3, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -5, 8, -5, 5, -8, 5)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_trg6o"]
+vertices = PackedVector2Array(8, -8, 8, 8, -8, 8, -5, -5, -8, -5, -5, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(2, 4, 3), PackedInt32Array(0, 3, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-5, -8, 8, -8, 8, 8, -8, 8, -8, -5, -5, -5)])
+agent_radius = 0.0
+
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_mchyi"]
 vertices = PackedVector2Array(5.078125, -5.15625, 5.15625, 8, -8, 8, -8, -5.3203125)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
@@ -211,6 +241,12 @@ agent_radius = 0.0
 vertices = PackedVector2Array(5.15625, 5.2421875, -8, 5.2421875, -8, -8, 5.15625, -8)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 5.1574974, -8, 5.1574974, 5.238718, -8, 5.238718)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_mtlih"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
 agent_radius = 0.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e7mow"]
@@ -296,6 +332,7 @@ separation = Vector2i(1, 1)
 5:1/0 = 0
 5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 1.828085, 2.524498, 1.6539822, 2.8727036, 8, -2.3503933, 8, -2.524496, 1.4798794, -8, 1.3057747)
 6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2, -7, 2, -7, 2, 7, -2, 7)
 7:1/0 = 0
 8:1/0 = 0
 8:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_r2sey")
@@ -429,7 +466,11 @@ separation = Vector2i(1, 1)
 16:3/0 = 0
 17:3/0 = 0
 18:3/0 = 0
+18:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(5, 5, 8, 5, 8, 8, 5, 8)
+18:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_k537a")
 19:3/0 = 0
+19:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 5, -5, 5, -5, 8, -8, 8)
+19:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_fdrt4")
 20:3/0 = 0
 21:3/0 = 0
 22:3/0 = 0
@@ -478,7 +519,11 @@ separation = Vector2i(1, 1)
 16:4/0 = 0
 17:4/0 = 0
 18:4/0 = 0
+18:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(5, -8, 8, -8, 8, -5, 5, -5)
+18:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_20kea")
 19:4/0 = 0
+19:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -5, -8, -5, -5, -8, -5)
+19:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_trg6o")
 20:4/0 = 0
 21:4/0 = 0
 22:4/0 = 0
@@ -570,11 +615,17 @@ separation = Vector2i(1, 1)
 10:6/0 = 0
 11:6/0 = 0
 12:6/0 = 0
+12:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3cqjx")
 13:6/0 = 0
+13:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3cqjx")
 14:6/0 = 0
+14:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3cqjx")
 15:6/0 = 0
+15:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3cqjx")
 16:6/0 = 0
+16:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3cqjx")
 17:6/0 = 0
+17:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3cqjx")
 18:6/0 = 0
 19:6/0 = 0
 20:6/0 = 0
@@ -762,6 +813,7 @@ separation = Vector2i(1, 1)
 6:10/0 = 0
 7:10/0 = 0
 8:10/0 = 0
+8:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_mtlih")
 9:10/0 = 0
 10:10/0 = 0
 11:10/0 = 0
