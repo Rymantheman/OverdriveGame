@@ -7,7 +7,9 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 		body.apply_powerup(powerup_type)
 	elif body.is_in_group("enemy"):
-		print("Enemy passed through")
 		pass
 	elif body.is_in_group("projectile"):
-		print("Projectile passed through")
+		pass
+	elif body.is_in_group("tiles"):
+		print("Body moved from tile")
+		self.position = body.get_parent().get_node("Spawner").rand_location()

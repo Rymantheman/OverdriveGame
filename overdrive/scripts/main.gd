@@ -15,8 +15,8 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	enemy_timer -= delta
 	if enemy_timer <= 0.0:
-		enemy_timer = 3.0
+		enemy_timer = 5.0
 		var tmpEnemy = enemy.instantiate()
 		tmpEnemy.position = Vector2(get_node("Player").position[0] + randi_range(-528, 528), get_node("Player").position[1] + randi_range(-276, 276))
 		tmpEnemy.player_ref = get_node("Player")
-		add_child(tmpEnemy)
+		get_node("Enemies").add_child(tmpEnemy)

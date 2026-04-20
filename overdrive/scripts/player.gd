@@ -6,11 +6,16 @@ var speed = 150
 var bullet_speed = 400
 var fire_rate = 10 #TODO: Implement firerate
 
+var temp_health = 0
+
 # References to timer nodes
 @onready var overdrive_timer: Timer = $OverdriveTimer
 @onready var invincible_timer: Timer = $InvincibleTimer
 @onready var firerate_timer: Timer = $FirerateTimer
 @onready var nuke_timer: Timer = $NukeTimer
+@onready var healthbar: ProgressBar = %HealthBar
+@onready var powerup_bar: TextureProgressBar = %PowerupBar
+
 var bullet = preload("res://scenes/projectile.tscn")
 
 # Mapping which powerups are active
@@ -24,9 +29,9 @@ var active_powerups = {
 # Mapping the time each powerup is active
 var powerup_wait_times = {
 	"overdrive": 10.0,
-	"invincible": 10.0,
+	"invincible": 6.0,
 	"firerate": 10.0,
-	"nuke": 10.0
+	"nuke": 5.0
 }
 
 var team = "player"
@@ -48,8 +53,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 	
-	
 func _physics_process(delta: float) -> void:
+	healthbar.value = float(health) / float(max_health)
 	if Input.is_action_just_pressed("Click"):
 		# TODO: Use different bullet sprite
 		# TODO: Implement a shooting cooldown
@@ -58,7 +63,7 @@ func _physics_process(delta: float) -> void:
 		tmpBullet.rotation = position.angle_to_point(get_global_mouse_position())
 		tmpBullet.velocity = Vector2(1, 0).rotated(position.angle_to_point(get_global_mouse_position())) * bullet_speed
 		tmpBullet.team = team
-		tmpBullet.damage = 10
+		tmpBullet.damage = 5
 		get_parent().add_child(tmpBullet)
 	
 	if health <= 0:
@@ -82,7 +87,7 @@ func apply_powerup(powerup_type: String):
 		"overdrive":
 			if not active_powerups["overdrive"]:
 				active_powerups["overdrive"] = true
-				speed = speed * 1.5
+				speed = speed * 1.25
 				overdrive_timer.start()
 				print("OVERDRIVE ACTIVE: speed increased to ", speed)
 			else:
@@ -91,8 +96,11 @@ func apply_powerup(powerup_type: String):
 		"invincible":
 			if not active_powerups["invincible"]:
 				active_powerups["invincible"] = true
+				# Apply effects
+				temp_health = health # Hold what health was before going invincible
+				health = 100000
 				invincible_timer.start()
-				print("INVINCIBLE ACTIVE: health incrased to ", health)
+				print("INVINCIBLE ACTIVE: health increased to ", health)
 			else:
 				# Restarts the timer
 				invincible_timer.start()
@@ -100,7 +108,7 @@ func apply_powerup(powerup_type: String):
 			if not active_powerups["firerate"]:
 				active_powerups["firerate"] = true
 				firerate_timer.start()
-				print("FIRERATE ACTIVE: Firerate incrassed to ", fire_rate)
+				print("FIRERATE ACTIVE: Firerate increased to ", fire_rate)
 			else:
 				# Restarts the timer
 				firerate_timer.start()
@@ -108,6 +116,7 @@ func apply_powerup(powerup_type: String):
 			if not active_powerups["nuke"]:
 				active_powerups["nuke"] = true
 				nuke_timer.start()
+				
 				print("NUKE DEPLOYED: Everyone is dead.")
 			else:
 				# TODO: Make it impossible for nuke to spawn while another is active
@@ -119,12 +128,13 @@ func apply_powerup(powerup_type: String):
 # Timers for powerups length
 func _on_overdrive_timer_timeout() -> void:
 	active_powerups["overdrive"] = false
-	speed = speed / 1.5
+	speed = speed / 1.25
 	print("OVERDRIVE DEACTIVATED: Speed reduced to ", speed)
 
 func _on_invincible_timer_timeout() -> void:
 	active_powerups["invincible"] = false
-	print("INVINCIBLE DEACTIVATED")
+	health = temp_health
+	print("INVINCIBLE DEACTIVATED: Health reduced to ", temp_health)
 
 func _on_firerate_timer_timeout() -> void:
 	active_powerups["firerate"] = false
@@ -132,4 +142,7 @@ func _on_firerate_timer_timeout() -> void:
 
 func _on_nuke_timer_timeout() -> void:
 	active_powerups["nuke"] = false
+	var enemies = get_parent().get_node("Enemies").get_children(true)
+	for enemy in enemies: # TODO: Add sick ass countdown and siren
+		enemy.die_fire()
 	print("NUKE DEACTIVATED")

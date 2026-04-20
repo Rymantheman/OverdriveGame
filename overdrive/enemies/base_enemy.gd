@@ -29,9 +29,13 @@ func _physics_process(delta: float) -> void:
 			tmpBullet.rotation = position.angle_to_point(player_ref.position)
 			tmpBullet.velocity = Vector2(1, 0).rotated(position.angle_to_point(player_ref.position)) * 300
 			tmpBullet.team = team
-			tmpBullet.damage = 10
+			tmpBullet.damage = 1
 			tmpBullet.modulate = Color(255, 0, 0)
-			get_parent().add_child(tmpBullet)
+			get_parent().get_parent().get_node("Bullets").add_child(tmpBullet)
 		
 		if health <= 0:
 			queue_free()
+
+func die_fire(): #TODO: ADD FIREY DEATH ANIMATION BEFORE THEY DISAPPEAR
+	print("DEAD BY FIRE OH NOOOOOOOOOOOOOOOOOOOOOO")
+	queue_free()

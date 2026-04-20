@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://djd1h7w3hfdnf" path="res://scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://bqicurmch1top" path="res://scripts/score_label.gd" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://cwn2e7tjr3l4v" path="res://sprites/progress-bar-circle.png" id="4_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://t00w0fabmhxq" path="res://sprites/progress-bar-frame.png" id="5_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
 atlas = ExtResource("1_4flbx")
@@ -25,6 +28,20 @@ height = 12.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
 radius = 5.0
 height = 14.0
+
+[sub_resource type="Theme" id="Theme_dqkch"]
+
+[sub_resource type="Theme" id="Theme_qlg0r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tuyoq"]
+bg_color = Color(0.3200654, 0, 0.1443887, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjrip"]
+bg_color = Color(0.9764706, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(546, 172, 12, 12)
 
 [node name="Player" type="CharacterBody2D" unique_id=978757114 groups=["player"]]
 script = ExtResource("1_onrkg")
@@ -62,6 +79,53 @@ one_shot = true
 [node name="NukeTimer" type="Timer" parent="." unique_id=623225603]
 wait_time = 5.0
 one_shot = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1463213265]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=698251772]
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 71.0
+offset_bottom = 24.0
+theme = SubResource("Theme_dqkch")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Score: 0"
+script = ExtResource("3_qhqgy")
+
+[node name="HealthBar" type="ProgressBar" parent="UI" unique_id=2126866253]
+unique_name_in_owner = true
+offset_left = 417.0
+offset_top = 8.0
+offset_right = 567.0
+offset_bottom = 14.0
+theme = SubResource("Theme_qlg0r")
+theme_override_styles/background = SubResource("StyleBoxFlat_tuyoq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fjrip")
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="PowerupBar" type="TextureProgressBar" parent="UI" unique_id=224716235]
+unique_name_in_owner = true
+offset_left = 4.0
+offset_top = 281.0
+offset_right = 132.0
+offset_bottom = 409.00003
+scale = Vector2(0.31006935, 0.30445457)
+value = 75.0
+fill_mode = 4
+texture_under = ExtResource("4_qlg0r")
+texture_over = ExtResource("5_tuyoq")
+texture_progress = ExtResource("4_qlg0r")
+tint_under = Color(1.2032688e-08, 0.14366278, 0.18741739, 0.3647059)
+tint_over = Color(0, 0.09032787, 0, 1)
+tint_progress = Color(0.95686275, 0.7058824, 0.105882354, 1)
+
+[node name="PowerupIcon" type="Sprite2D" parent="UI/PowerupBar" unique_id=1824689917]
+texture_filter = 1
+position = Vector2(64.5017, 65.69116)
+scale = Vector2(3.4938414, 3.5582783)
+texture = SubResource("AtlasTexture_qlg0r")
 
 [connection signal="timeout" from="OverdriveTimer" to="." method="_on_overdrive_timer_timeout"]
 [connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]
