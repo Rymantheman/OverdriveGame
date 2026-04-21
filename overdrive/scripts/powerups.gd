@@ -11,5 +11,8 @@ func _on_body_entered(body: Node2D) -> void:
 	elif body.is_in_group("projectile"):
 		pass
 	elif body.is_in_group("tiles"):
-		print("Body moved from tile")
+		print("Powerup moved from tile")
+		self.position = body.get_parent().get_node("Spawner").rand_location()
+	elif body.is_in_group("powerup"):
+		print("Powerup moved from other powerup")
 		self.position = body.get_parent().get_node("Spawner").rand_location()

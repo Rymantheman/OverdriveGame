@@ -25,6 +25,7 @@ projectile=""
 tiles=""
 enemy=""
 player=""
+powerup=""
 
 [input]
 

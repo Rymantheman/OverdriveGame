@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://o85pen8i48jt"]
 
-[ext_resource type="Texture2D" uid="uid://b8yi5bjuouqsi" path="res://sprites/colored.png" id="1_g1tpy"]
-[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="2_r2sey"]
+[ext_resource type="Texture2D" uid="uid://b8yi5bjuouqsi" path="res://assets/colored.png" id="1_g1tpy"]
+[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://assets/colored-transparent.png" id="2_r2sey"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_g1tpy"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)

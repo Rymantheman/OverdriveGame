@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwn2e7tjr3l4v"
-path="res://.godot/imported/progress-bar-circle.png-17842ad86a368128083d39f7a07de9cc.ctex"
+uid="uid://ce6oc4utjvm4u"
+path="res://.godot/imported/colored-transparent.png-b29cb301fa80744fabb98075be6d82f6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/progress-bar-circle.png"
-dest_files=["res://.godot/imported/progress-bar-circle.png-17842ad86a368128083d39f7a07de9cc.ctex"]
+source_file="res://assets/colored-transparent.png"
+dest_files=["res://.godot/imported/colored-transparent.png-b29cb301fa80744fabb98075be6d82f6.ctex"]
 
 [params]
 

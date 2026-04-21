@@ -17,6 +17,6 @@ func _physics_process(delta: float) -> void:
 
 func _on_projectile_hitbox_area_entered(area: Area2D) -> void:
 	if not area.get_parent().is_in_group("projectile"):
-		if area.get_parent().team != team:
+		if area.get_parent().is_in_group("enemies"):
 			area.get_parent().health -= damage
 			queue_free()

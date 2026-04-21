@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bsswcov7eanvc"]
 
-[ext_resource type="PackedScene" uid="uid://c7558g5hjwk8l" path="res://scenes/spawner.tscn" id="1_iyx0m"]
-[ext_resource type="TileSet" uid="uid://o85pen8i48jt" path="res://sprites/all tiles.tres" id="2_iyx0m"]
+[ext_resource type="PackedScene" uid="uid://cel2fpwuiqtac" path="res://scenes/spawner.tscn" id="1_iyx0m"]
+[ext_resource type="TileSet" uid="uid://o85pen8i48jt" path="res://assets/all tiles.tres" id="2_iyx0m"]
 [ext_resource type="PackedScene" uid="uid://doabi0wfe8lmv" path="res://scenes/player.tscn" id="3_iyx0m"]
 
 [node name="Test" type="Node2D" unique_id=2118608225]

@@ -13,8 +13,17 @@ var temp_health = 0
 @onready var invincible_timer: Timer = $InvincibleTimer
 @onready var firerate_timer: Timer = $FirerateTimer
 @onready var nuke_timer: Timer = $NukeTimer
+
+# Reference to UI Elements
 @onready var healthbar: ProgressBar = %HealthBar
-@onready var powerup_bar: TextureProgressBar = %PowerupBar
+@onready var pow_up_bar: TextureProgressBar = %PowerupBar
+# TODO: Implement the other powerup bars
+@onready var pow_up_bar2: TextureProgressBar = %PowerupBar2
+@onready var pow_up_bar3: TextureProgressBar = %PowerupBar3
+@onready var pow_up_bar4: TextureProgressBar = %PowerupBar4
+
+#TODO: Implement the nuke warning
+@onready var nuke_warning: Label = %NukeWarning
 
 var bullet = preload("res://scenes/projectile.tscn")
 
@@ -30,8 +39,8 @@ var active_powerups = {
 var powerup_wait_times = {
 	"overdrive": 10.0,
 	"invincible": 6.0,
-	"firerate": 10.0,
-	"nuke": 5.0
+	"firerate": 6.0,
+	"nuke": 8.0
 }
 
 var team = "player"
@@ -49,12 +58,15 @@ func _ready() -> void:
 	invincible_timer.wait_time = powerup_wait_times["invincible"]
 	firerate_timer.wait_time = powerup_wait_times["firerate"]
 	nuke_timer.wait_time = powerup_wait_times["nuke"]
+	
+	nuke_warning.visible = false
 
 func _process(delta: float) -> void:
 	pass
 	
 func _physics_process(delta: float) -> void:
 	healthbar.value = float(health) / float(max_health)
+	handle_powerup_bar()
 	if Input.is_action_just_pressed("Click"):
 		# TODO: Use different bullet sprite
 		# TODO: Implement a shooting cooldown
@@ -116,12 +128,11 @@ func apply_powerup(powerup_type: String):
 			if not active_powerups["nuke"]:
 				active_powerups["nuke"] = true
 				nuke_timer.start()
-				
-				print("NUKE DEPLOYED: Everyone is dead.")
+				show_nuke_warning()
+				print("NUKE DEPLOYED: Everyone will soon be dead.")
 			else:
-				# TODO: Make it impossible for nuke to spawn while another is active
-				# Restarts the timer
-				nuke_timer.start()
+				# Cannot reactivate a nuke
+				print("Nuke already active")
 		_: # default
 			assert(false, "powerup type: %s is not implemented" % powerup_type.to_upper())
 			
@@ -142,7 +153,17 @@ func _on_firerate_timer_timeout() -> void:
 
 func _on_nuke_timer_timeout() -> void:
 	active_powerups["nuke"] = false
-	var enemies = get_parent().get_node("Enemies").get_children(true)
+	var enemies = get_parent().get_node("Enemies").get_children()
 	for enemy in enemies: # TODO: Add sick ass countdown and siren
 		enemy.die_fire()
 	print("NUKE DEACTIVATED")
+	
+# Flashes nuke warning
+func show_nuke_warning():
+	for num in range(0,8):
+		nuke_warning.visible = not nuke_warning.visible
+		await get_tree().create_timer(1).timeout
+	
+func handle_powerup_bar():
+	if not pow_up_bar.visible:
+		pass

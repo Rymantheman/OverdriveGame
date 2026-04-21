@@ -6,6 +6,7 @@ var cam: Node2D
 
 var powerups = ["overdrive", "invincible", "firerate", "nuke"]
 var weights = PackedFloat32Array([0.5, 0.25, 0.35, 0.005])
+
 var powers_sprites = {
 	"overdrive": Rect2(Vector2(563.0, 172.0), Vector2(12.0, 12.0)),
 	"invincible": Rect2(Vector2(546.0, 172.0), Vector2(12.0, 12.0)),
@@ -23,9 +24,7 @@ func _on_spawn_timer_timeout() -> void:
 	var power_rand = powerups[rng.rand_weighted(weights)]
 	spawn_powerup(power_rand)
 	
-func spawn_powerup(power):
-	# TODO: Give powerups a PERCENT chance of spawning
-	
+func spawn_powerup(power):	
 	var pos = rand_location()
 	
 	# Create new instance of powerup

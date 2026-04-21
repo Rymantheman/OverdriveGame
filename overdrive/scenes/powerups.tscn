@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bb5s4o23yc8iu"]
 
 [ext_resource type="Script" uid="uid://byi8sid8f83nn" path="res://scripts/powerups.gd" id="1_4eg47"]
-[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="1_p4laf"]
+[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://assets/colored-transparent.png" id="1_p4laf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1acca"]
 resource_local_to_scene = true
@@ -11,7 +11,7 @@ region = Rect2(546, 172, 12, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iwpdf"]
 size = Vector2(9.1923895, 9.192389)
 
-[node name="Powerups" type="Area2D" unique_id=1991021440]
+[node name="Powerups" type="Area2D" unique_id=1991021440 groups=["powerup"]]
 collision_mask = 7
 script = ExtResource("1_4eg47")
 

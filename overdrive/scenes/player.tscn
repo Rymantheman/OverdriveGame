@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://doabi0wfe8lmv"]
 
-[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://sprites/colored-transparent.png" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://assets/colored-transparent.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://djd1h7w3hfdnf" path="res://scripts/player.gd" id="1_onrkg"]
-[ext_resource type="Script" uid="uid://bqicurmch1top" path="res://scripts/score_label.gd" id="3_qhqgy"]
-[ext_resource type="Texture2D" uid="uid://cwn2e7tjr3l4v" path="res://sprites/progress-bar-circle.png" id="4_qlg0r"]
-[ext_resource type="Texture2D" uid="uid://t00w0fabmhxq" path="res://sprites/progress-bar-frame.png" id="5_tuyoq"]
+[ext_resource type="Script" path="res://scripts/score_label.gd" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://cwn2e7tjr3l4v" path="res://assets/progress-bar-circle.png" id="4_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://t00w0fabmhxq" path="res://assets/progress-bar-frame.png" id="5_tuyoq"]
+[ext_resource type="FontFile" uid="uid://3bt2skyc5npo" path="res://assets/fonts/rads.ttf" id="7_fjrip"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
 atlas = ExtResource("1_4flbx")
@@ -89,7 +90,7 @@ offset_right = 71.0
 offset_bottom = 24.0
 theme = SubResource("Theme_dqkch")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "Score: 0"
+text = "Money: 54 doubloons"
 script = ExtResource("3_qhqgy")
 
 [node name="HealthBar" type="ProgressBar" parent="UI" unique_id=2126866253]
@@ -107,6 +108,7 @@ show_percentage = false
 
 [node name="PowerupBar" type="TextureProgressBar" parent="UI" unique_id=224716235]
 unique_name_in_owner = true
+visible = false
 offset_left = 4.0
 offset_top = 281.0
 offset_right = 132.0
@@ -126,6 +128,111 @@ texture_filter = 1
 position = Vector2(64.5017, 65.69116)
 scale = Vector2(3.4938414, 3.5582783)
 texture = SubResource("AtlasTexture_qlg0r")
+
+[node name="PowerupBar2" type="TextureProgressBar" parent="UI" unique_id=1146069195]
+unique_name_in_owner = true
+visible = false
+offset_left = 51.000004
+offset_top = 281.0
+offset_right = 179.0
+offset_bottom = 409.00003
+scale = Vector2(0.31006935, 0.30445457)
+value = 75.0
+fill_mode = 4
+texture_under = ExtResource("4_qlg0r")
+texture_over = ExtResource("5_tuyoq")
+texture_progress = ExtResource("4_qlg0r")
+tint_under = Color(1.2032688e-08, 0.14366278, 0.18741739, 0.3647059)
+tint_over = Color(0, 0.09032787, 0, 1)
+tint_progress = Color(0.95686275, 0.7058824, 0.105882354, 1)
+
+[node name="PowerupIcon" type="Sprite2D" parent="UI/PowerupBar2" unique_id=1722975214]
+texture_filter = 1
+position = Vector2(64.5017, 65.69116)
+scale = Vector2(3.4938414, 3.5582783)
+texture = SubResource("AtlasTexture_qlg0r")
+
+[node name="PowerupBar3" type="TextureProgressBar" parent="UI" unique_id=825336303]
+unique_name_in_owner = true
+visible = false
+offset_left = 98.0
+offset_top = 281.0
+offset_right = 226.0
+offset_bottom = 409.00003
+scale = Vector2(0.31006935, 0.30445457)
+value = 75.0
+fill_mode = 4
+texture_under = ExtResource("4_qlg0r")
+texture_over = ExtResource("5_tuyoq")
+texture_progress = ExtResource("4_qlg0r")
+tint_under = Color(1.2032688e-08, 0.14366278, 0.18741739, 0.3647059)
+tint_over = Color(0, 0.09032787, 0, 1)
+tint_progress = Color(0.95686275, 0.7058824, 0.105882354, 1)
+
+[node name="PowerupIcon" type="Sprite2D" parent="UI/PowerupBar3" unique_id=948301491]
+texture_filter = 1
+position = Vector2(64.5017, 65.69116)
+scale = Vector2(3.4938414, 3.5582783)
+texture = SubResource("AtlasTexture_qlg0r")
+
+[node name="PowerupBar4" type="TextureProgressBar" parent="UI" unique_id=464594804]
+unique_name_in_owner = true
+visible = false
+offset_left = 145.00002
+offset_top = 281.0
+offset_right = 273.0
+offset_bottom = 409.00003
+scale = Vector2(0.31006935, 0.30445457)
+value = 75.0
+fill_mode = 4
+texture_under = ExtResource("4_qlg0r")
+texture_over = ExtResource("5_tuyoq")
+texture_progress = ExtResource("4_qlg0r")
+tint_under = Color(1.2032688e-08, 0.14366278, 0.18741739, 0.3647059)
+tint_over = Color(0, 0.09032787, 0, 1)
+tint_progress = Color(0.95686275, 0.7058824, 0.105882354, 1)
+
+[node name="PowerupIcon" type="Sprite2D" parent="UI/PowerupBar4" unique_id=409865805]
+texture_filter = 1
+position = Vector2(64.5017, 65.69116)
+scale = Vector2(3.4938414, 3.5582783)
+texture = SubResource("AtlasTexture_qlg0r")
+
+[node name="NukeWarning" type="Label" parent="UI" unique_id=2033892271]
+unique_name_in_owner = true
+visible = false
+offset_left = 40.0
+offset_top = 160.0
+offset_right = 536.0
+offset_bottom = 208.0
+theme_override_colors/font_color = Color(0.972549, 0.3764706, 0.011764706, 1)
+theme_override_colors/font_shadow_color = Color(0.6182796, 0.5464351, 0.43460864, 0)
+theme_override_colors/font_outline_color = Color(0.18431373, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 6
+theme_override_font_sizes/font_size = 34
+text = "WARNING: NUKE LAUNCHED!!!"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/NukeWarning" unique_id=294505470]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -48.0
+offset_right = 496.0
+offset_bottom = 16.0
+theme_override_colors/default_color = Color(0.9647059, 0.3764706, 0.003921569, 1)
+theme_override_colors/font_outline_color = Color(0.18431373, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_outline_size = 4
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("7_fjrip")
+theme_override_font_sizes/normal_font_size = 60
+text = "CCCCCCCC"
+fit_content = true
+scroll_active = false
 
 [connection signal="timeout" from="OverdriveTimer" to="." method="_on_overdrive_timer_timeout"]
 [connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]
