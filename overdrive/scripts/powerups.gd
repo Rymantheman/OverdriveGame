@@ -12,7 +12,7 @@ func _on_body_entered(body: Node2D) -> void:
 		pass
 	elif body.is_in_group("tiles"):
 		print("Powerup moved from tile")
-		self.position = body.get_parent().get_node("Spawner").rand_location()
+		self.position = body.get_parent().get_parent().get_node("Spawner").rand_location()
 	elif body.is_in_group("powerup"):
 		print("Powerup moved from other powerup")
 		self.position = body.get_parent().get_node("Spawner").rand_location()

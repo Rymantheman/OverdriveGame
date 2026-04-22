@@ -6,7 +6,7 @@
 script = ExtResource("1_2vbf6")
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=269778473]
-wait_time = 0.301
+wait_time = 4.156000000000001
 autostart = true
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

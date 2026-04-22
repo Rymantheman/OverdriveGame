@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://cwn2e7tjr3l4v" path="res://assets/progress-bar-circle.png" id="4_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://t00w0fabmhxq" path="res://assets/progress-bar-frame.png" id="5_tuyoq"]
 [ext_resource type="FontFile" uid="uid://3bt2skyc5npo" path="res://assets/fonts/rads.ttf" id="7_fjrip"]
+[ext_resource type="Texture2D" uid="uid://c3rkqico0ty0u" path="res://assets/healthbars.png" id="7_smehm"]
+[ext_resource type="FontFile" uid="uid://dlaruc7n0m11w" path="res://assets/fonts/EightBitDragon-anqx.ttf" id="11_3v2ag"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
 atlas = ExtResource("1_4flbx")
@@ -32,17 +34,27 @@ height = 14.0
 
 [sub_resource type="Theme" id="Theme_dqkch"]
 
-[sub_resource type="Theme" id="Theme_qlg0r"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tuyoq"]
-bg_color = Color(0.3200654, 0, 0.1443887, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjrip"]
-bg_color = Color(0.9764706, 0, 0, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+resource_local_to_scene = true
+atlas = ExtResource("1_4flbx")
+region = Rect2(563, 172, 12, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+resource_local_to_scene = true
 atlas = ExtResource("1_4flbx")
 region = Rect2(546, 172, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(580, 172, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("7_smehm")
+region = Rect2(33, 51, 80, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("7_smehm")
+region = Rect2(33, 37, 80, 9)
 
 [node name="Player" type="CharacterBody2D" unique_id=978757114 groups=["player"]]
 script = ExtResource("1_onrkg")
@@ -83,61 +95,53 @@ one_shot = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1463213265]
 
-[node name="ScoreLabel" type="Label" parent="UI" unique_id=698251772]
-offset_left = 10.0
-offset_top = 1.0
-offset_right = 71.0
-offset_bottom = 24.0
+[node name="ScoreLabel3" type="Label" parent="UI" unique_id=226434394]
+offset_left = 11.0
+offset_top = 10.0
+offset_right = 209.0
+offset_bottom = 27.0
 theme = SubResource("Theme_dqkch")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "Money: 54 doubloons"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("11_3v2ag")
+text = "Money: $54"
 script = ExtResource("3_qhqgy")
 
-[node name="HealthBar" type="ProgressBar" parent="UI" unique_id=2126866253]
+[node name="OverdriveBar" type="TextureProgressBar" parent="UI" unique_id=1146069195]
 unique_name_in_owner = true
-offset_left = 417.0
-offset_top = 8.0
-offset_right = 567.0
-offset_bottom = 14.0
-theme = SubResource("Theme_qlg0r")
-theme_override_styles/background = SubResource("StyleBoxFlat_tuyoq")
-theme_override_styles/fill = SubResource("StyleBoxFlat_fjrip")
-max_value = 1.0
-value = 1.0
-show_percentage = false
-
-[node name="PowerupBar" type="TextureProgressBar" parent="UI" unique_id=224716235]
-unique_name_in_owner = true
-visible = false
-offset_left = 4.0
-offset_top = 281.0
-offset_right = 132.0
-offset_bottom = 409.00003
-scale = Vector2(0.31006935, 0.30445457)
-value = 75.0
-fill_mode = 4
-texture_under = ExtResource("4_qlg0r")
-texture_over = ExtResource("5_tuyoq")
-texture_progress = ExtResource("4_qlg0r")
-tint_under = Color(1.2032688e-08, 0.14366278, 0.18741739, 0.3647059)
-tint_over = Color(0, 0.09032787, 0, 1)
-tint_progress = Color(0.95686275, 0.7058824, 0.105882354, 1)
-
-[node name="PowerupIcon" type="Sprite2D" parent="UI/PowerupBar" unique_id=1824689917]
-texture_filter = 1
-position = Vector2(64.5017, 65.69116)
-scale = Vector2(3.4938414, 3.5582783)
-texture = SubResource("AtlasTexture_qlg0r")
-
-[node name="PowerupBar2" type="TextureProgressBar" parent="UI" unique_id=1146069195]
-unique_name_in_owner = true
-visible = false
 offset_left = 51.000004
 offset_top = 281.0
 offset_right = 179.0
 offset_bottom = 409.00003
 scale = Vector2(0.31006935, 0.30445457)
-value = 75.0
+max_value = 1.0
+step = 0.001
+value = 1.0
+fill_mode = 4
+texture_under = ExtResource("4_qlg0r")
+texture_over = ExtResource("5_tuyoq")
+texture_progress = ExtResource("4_qlg0r")
+tint_under = Color(1.2032688e-08, 0.14366278, 0.18741739, 0.3647059)
+tint_over = Color(0, 0.09032787, 0, 1)
+tint_progress = Color(0.23529412, 0.6745098, 0.84313726, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/OverdriveBar" unique_id=1515331450]
+texture_filter = 1
+position = Vector2(64.50166, 65.69122)
+scale = Vector2(3.767, 3.836)
+texture = SubResource("AtlasTexture_tuyoq")
+
+[node name="InvincibleBar" type="TextureProgressBar" parent="UI" unique_id=224716235]
+unique_name_in_owner = true
+offset_left = 4.0
+offset_top = 281.0
+offset_right = 132.0
+offset_bottom = 409.00003
+scale = Vector2(0.31006935, 0.30445457)
+max_value = 1.0
+step = 0.001
+value = 1.0
 fill_mode = 4
 texture_under = ExtResource("4_qlg0r")
 texture_over = ExtResource("5_tuyoq")
@@ -146,57 +150,35 @@ tint_under = Color(1.2032688e-08, 0.14366278, 0.18741739, 0.3647059)
 tint_over = Color(0, 0.09032787, 0, 1)
 tint_progress = Color(0.95686275, 0.7058824, 0.105882354, 1)
 
-[node name="PowerupIcon" type="Sprite2D" parent="UI/PowerupBar2" unique_id=1722975214]
+[node name="PowerupIcon" type="Sprite2D" parent="UI/InvincibleBar" unique_id=1824689917]
 texture_filter = 1
-position = Vector2(64.5017, 65.69116)
+position = Vector2(64.50169, 65.69116)
 scale = Vector2(3.4938414, 3.5582783)
 texture = SubResource("AtlasTexture_qlg0r")
 
-[node name="PowerupBar3" type="TextureProgressBar" parent="UI" unique_id=825336303]
+[node name="FirerateBar" type="TextureProgressBar" parent="UI" unique_id=825336303]
 unique_name_in_owner = true
-visible = false
 offset_left = 98.0
 offset_top = 281.0
 offset_right = 226.0
 offset_bottom = 409.00003
 scale = Vector2(0.31006935, 0.30445457)
-value = 75.0
+max_value = 1.0
+step = 0.001
+value = 1.0
 fill_mode = 4
 texture_under = ExtResource("4_qlg0r")
 texture_over = ExtResource("5_tuyoq")
 texture_progress = ExtResource("4_qlg0r")
 tint_under = Color(1.2032688e-08, 0.14366278, 0.18741739, 0.3647059)
 tint_over = Color(0, 0.09032787, 0, 1)
-tint_progress = Color(0.95686275, 0.7058824, 0.105882354, 1)
+tint_progress = Color(0.9019608, 0.28235295, 0.18039216, 1)
 
-[node name="PowerupIcon" type="Sprite2D" parent="UI/PowerupBar3" unique_id=948301491]
+[node name="Sprite2D" type="Sprite2D" parent="UI/FirerateBar" unique_id=628668973]
 texture_filter = 1
-position = Vector2(64.5017, 65.69116)
-scale = Vector2(3.4938414, 3.5582783)
-texture = SubResource("AtlasTexture_qlg0r")
-
-[node name="PowerupBar4" type="TextureProgressBar" parent="UI" unique_id=464594804]
-unique_name_in_owner = true
-visible = false
-offset_left = 145.00002
-offset_top = 281.0
-offset_right = 273.0
-offset_bottom = 409.00003
-scale = Vector2(0.31006935, 0.30445457)
-value = 75.0
-fill_mode = 4
-texture_under = ExtResource("4_qlg0r")
-texture_over = ExtResource("5_tuyoq")
-texture_progress = ExtResource("4_qlg0r")
-tint_under = Color(1.2032688e-08, 0.14366278, 0.18741739, 0.3647059)
-tint_over = Color(0, 0.09032787, 0, 1)
-tint_progress = Color(0.95686275, 0.7058824, 0.105882354, 1)
-
-[node name="PowerupIcon" type="Sprite2D" parent="UI/PowerupBar4" unique_id=409865805]
-texture_filter = 1
-position = Vector2(64.5017, 65.69116)
-scale = Vector2(3.4938414, 3.5582783)
-texture = SubResource("AtlasTexture_qlg0r")
+position = Vector2(64.50171, 65.691345)
+scale = Vector2(3.043, 3.788)
+texture = SubResource("AtlasTexture_fjrip")
 
 [node name="NukeWarning" type="Label" parent="UI" unique_id=2033892271]
 unique_name_in_owner = true
@@ -233,6 +215,20 @@ theme_override_font_sizes/normal_font_size = 60
 text = "CCCCCCCC"
 fit_content = true
 scroll_active = false
+
+[node name="HealthBar" type="TextureProgressBar" parent="UI" unique_id=834894154]
+unique_name_in_owner = true
+texture_filter = 1
+offset_left = 400.0
+offset_top = 11.000002
+offset_right = 480.0
+offset_bottom = 20.000004
+scale = Vector2(2.0787323, 1.4926251)
+max_value = 1.0
+step = 0.001
+value = 1.0
+texture_under = SubResource("AtlasTexture_ur7pv")
+texture_progress = SubResource("AtlasTexture_y4r1p")
 
 [connection signal="timeout" from="OverdriveTimer" to="." method="_on_overdrive_timer_timeout"]
 [connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]
