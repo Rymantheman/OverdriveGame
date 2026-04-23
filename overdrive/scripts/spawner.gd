@@ -5,7 +5,7 @@ extends Node2D
 var cam: Node2D
 
 var powerups = ["overdrive", "invincible", "firerate", "nuke"]
-var weights = PackedFloat32Array([0.5, 0.25, 0.35, 0.005])
+var weights = PackedFloat32Array([0.4, 0.25, 0.35, 0.005])
 
 var powers_sprites = {
 	"overdrive": Rect2(Vector2(563.0, 172.0), Vector2(12.0, 12.0)),

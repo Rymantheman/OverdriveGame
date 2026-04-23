@@ -19,12 +19,12 @@ var temp_health = 0
 # Reference to UI Elements
 @onready var healthbar: TextureProgressBar = %HealthBar
 @onready var overdrive_bar: TextureProgressBar = %OverdriveBar
-# TODO: Implement the other powerup bars
 @onready var invincible_bar: TextureProgressBar = %InvincibleBar
 @onready var firerate_bar: TextureProgressBar = %FirerateBar
 
-#TODO: Implement the nuke warning
 @onready var nuke_warning: Label = %NukeWarning
+
+@onready var title_screen: Control = %TitleScreen
  
 var bullet = preload("res://scenes/projectile.tscn")
 
@@ -44,13 +44,6 @@ var powerup_wait_times = {
 	"nuke": 8.0
 }
 
-# Coordinates of the bars
-var pow_bar_locations = {
-	1: Vector2(4,281),
-	2: Vector2(51, 281),
-	3: Vector2(98, 281)
-}
-
 var team = "player"
 var nuke_launched: bool = false
 
@@ -59,13 +52,17 @@ var rock_speed = 0.05
 var max_rock = 0.2
 var cur_rock = 0.0
 var rock_dir = 1
-
+	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	overdrive_timer.wait_time = powerup_wait_times["overdrive"]
 	invincible_timer.wait_time = powerup_wait_times["invincible"]
 	firerate_timer.wait_time = powerup_wait_times["firerate"]
 	nuke_timer.wait_time = powerup_wait_times["nuke"]
+	
+	# Show title screen
+	title_screen.visible = true
+	get_tree().paused = true
 	
 func _process(delta: float) -> void:
 	pass

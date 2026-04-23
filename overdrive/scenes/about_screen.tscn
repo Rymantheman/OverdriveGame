@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bnvav0rr8ipfx"]
+
+[ext_resource type="FontFile" uid="uid://m6rkmjku6q2u" path="res://assets/fonts/Dusty-DYO4D.ttf" id="1_5q7at"]
+[ext_resource type="Script" uid="uid://bsujpulqnlv60" path="res://scripts/about_screen.gd" id="1_87q6e"]
+[ext_resource type="FontFile" uid="uid://yymjwqn70xtw" path="res://assets/fonts/QuantixExtraBold-zrW2G.ttf" id="2_8nvr5"]
+
+[sub_resource type="Gradient" id="Gradient_87q6e"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hm4m4"]
+gradient = SubResource("Gradient_87q6e")
+fill_from = Vector2(0.4858757, 0.47457626)
+fill_to = Vector2(0.19774011, 0.02259887)
+
+[node name="AboutScreen" type="Control" unique_id=2070885599]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("1_87q6e")
+
+[node name="AboutLabel" type="Label" parent="." unique_id=1420055569]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 40.0
+offset_right = 1074.0
+offset_bottom = 185.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_5q7at")
+theme_override_font_sizes/font_size = 120
+text = "ABOUT"
+horizontal_alignment = 1
+
+[node name="VersionLabel" type="Label" parent="." unique_id=202603370]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 592.0
+offset_right = 1147.0
+offset_bottom = 623.0
+theme_override_fonts/font = ExtResource("1_5q7at")
+theme_override_font_sizes/font_size = 25
+text = "Vers. 1.0.0"
+
+[node name="NamesLabel" type="Label" parent="." unique_id=420893431]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 624.0
+offset_right = 1148.0
+offset_bottom = 649.0
+theme_override_fonts/font = ExtResource("1_5q7at")
+theme_override_font_sizes/font_size = 20
+text = "Ryan Triplett, Benjamin Martens, Logan Sydzyik"
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1475096447]
+z_index = -1
+position = Vector2(576, 316)
+scale = Vector2(19, 10.875)
+texture = SubResource("GradientTexture2D_hm4m4")
+
+[node name="DescLabel" type="Label" parent="." unique_id=960449103]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 200.0
+offset_right = 1096.0
+offset_bottom = 548.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("2_8nvr5")
+theme_override_font_sizes/font_size = 35
+text = "Overdrive is a 2D top-down horde-shooter game, inspired by games such as ________________, _________, & ____________.
+
+Enemies drop weapons and/or money when killed. This money can be used to unlock new weapons at any shop around the map. There are 4 different types of powerup: Overdrive, Invincible, Firerate, and Nuke. "
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="." unique_id=1299642349]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 583.0
+offset_right = 209.0
+offset_bottom = 648.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_5q7at")
+theme_override_font_sizes/font_size = 47
+text = "Back"
+flat = true
+
+[connection signal="pressed" from="Back" to="." method="_on_back_button_pressed"]

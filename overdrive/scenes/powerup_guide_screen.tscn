@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://dc6j7jgq5entv"]
+
+[ext_resource type="FontFile" uid="uid://m6rkmjku6q2u" path="res://assets/fonts/Dusty-DYO4D.ttf" id="1_3568c"]
+[ext_resource type="Script" uid="uid://c57rsylyb3deh" path="res://scripts/powerup_guide_screen.gd" id="1_nm2cf"]
+[ext_resource type="Texture2D" uid="uid://ce6oc4utjvm4u" path="res://assets/colored-transparent.png" id="2_1505y"]
+[ext_resource type="FontFile" uid="uid://yymjwqn70xtw" path="res://assets/fonts/QuantixExtraBold-zrW2G.ttf" id="3_mqbaw"]
+
+[sub_resource type="Gradient" id="Gradient_ijpji"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3568c"]
+gradient = SubResource("Gradient_ijpji")
+fill_from = Vector2(0.4858757, 0.47457626)
+fill_to = Vector2(0.19774011, 0.02259887)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqbaw"]
+resource_local_to_scene = true
+atlas = ExtResource("2_1505y")
+region = Rect2(563, 172, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nm2cf"]
+atlas = ExtResource("2_1505y")
+region = Rect2(546, 172, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7a2t"]
+atlas = ExtResource("2_1505y")
+region = Rect2(580, 172, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdxik"]
+atlas = ExtResource("2_1505y")
+region = Rect2(768, 155, 12, 11)
+
+[node name="PGuideScreen" type="Control" unique_id=518968551]
+z_index = 30
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nm2cf")
+
+[node name="AboutLabel" type="Label" parent="." unique_id=913901618]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 1120.0
+offset_bottom = 168.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_3568c")
+theme_override_font_sizes/font_size = 100
+text = "Powerup Guide"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="VersionLabel" type="Label" parent="." unique_id=445705908]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 592.0
+offset_right = 1147.0
+offset_bottom = 623.0
+theme_override_fonts/font = ExtResource("1_3568c")
+theme_override_font_sizes/font_size = 25
+text = "Vers. 1.0.0"
+
+[node name="NamesLabel2" type="Label" parent="." unique_id=720642249]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 624.0
+offset_right = 1148.0
+offset_bottom = 649.0
+theme_override_fonts/font = ExtResource("1_3568c")
+theme_override_font_sizes/font_size = 20
+text = "Ryan Triplett, Benjamin Martens, Logan Sydzyik"
+
+[node name="Background" type="Sprite2D" parent="." unique_id=150688123]
+z_index = -1
+position = Vector2(576, 316)
+scale = Vector2(19, 10.875)
+texture = SubResource("GradientTexture2D_3568c")
+
+[node name="1" type="Sprite2D" parent="." unique_id=59940819]
+texture_filter = 1
+position = Vector2(183.99998, 256)
+scale = Vector2(16.845, 16)
+texture = SubResource("AtlasTexture_mqbaw")
+
+[node name="2" type="Sprite2D" parent="." unique_id=2143003315]
+texture_filter = 1
+position = Vector2(448, 256)
+scale = Vector2(15.939, 16)
+texture = SubResource("AtlasTexture_nm2cf")
+
+[node name="3" type="Sprite2D" parent="." unique_id=2102198566]
+texture_filter = 1
+position = Vector2(713.00006, 260.00003)
+scale = Vector2(14.547, 16)
+texture = SubResource("AtlasTexture_u7a2t")
+
+[node name="4" type="Sprite2D" parent="." unique_id=1970774737]
+texture_filter = 1
+position = Vector2(992, 264)
+scale = Vector2(16, 17.226)
+texture = SubResource("AtlasTexture_xdxik")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=443925191]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 376.0
+offset_right = 852.0
+offset_bottom = 416.0
+alignment = 1
+
+[node name="PLabel3" type="Label" parent="." unique_id=499629001]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 383.0
+offset_right = 285.0
+offset_bottom = 418.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_mqbaw")
+theme_override_font_sizes/font_size = 34
+text = "Overdrive"
+
+[node name="PLabel1" type="Label" parent="." unique_id=432276652]
+layout_mode = 0
+offset_left = 650.0
+offset_top = 386.0
+offset_right = 840.0
+offset_bottom = 421.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_mqbaw")
+theme_override_font_sizes/font_size = 34
+text = "Firerate"
+
+[node name="PLabel4" type="Label" parent="." unique_id=173604198]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 384.0
+offset_right = 558.0
+offset_bottom = 419.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_mqbaw")
+theme_override_font_sizes/font_size = 34
+text = "Invincible"
+
+[node name="PLabel2" type="Label" parent="." unique_id=1188541911]
+layout_mode = 0
+offset_left = 928.0
+offset_top = 387.0
+offset_right = 1118.0
+offset_bottom = 422.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_mqbaw")
+theme_override_font_sizes/font_size = 34
+text = "Nuke"
+
+[node name="ODLabel" type="Label" parent="." unique_id=491436755]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 424.0
+offset_right = 297.0
+offset_bottom = 576.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_mqbaw")
+theme_override_font_sizes/font_size = 24
+text = "Increases running
+speed by 1.5x. spawns very often."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="INVLabel" type="Label" parent="." unique_id=94501464]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 424.0
+offset_right = 562.0
+offset_bottom = 576.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_mqbaw")
+theme_override_font_sizes/font_size = 24
+text = "Makes you invulnerable to damage. Spawns fairly often."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="FRLabel" type="Label" parent="." unique_id=707581468]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 424.0
+offset_right = 836.0
+offset_bottom = 576.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_mqbaw")
+theme_override_font_sizes/font_size = 24
+text = "Increases your gun's firerate. Spawns fairly often."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="NKLabel" type="Label" parent="." unique_id=827174351]
+layout_mode = 0
+offset_left = 864.0
+offset_top = 424.0
+offset_right = 1080.0
+offset_bottom = 576.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_mqbaw")
+theme_override_font_sizes/font_size = 24
+text = "Launches a nuke that kills all enemies. Spawns very rarely."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="." unique_id=2001537855]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 583.0
+offset_right = 209.0
+offset_bottom = 648.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_3568c")
+theme_override_font_sizes/font_size = 47
+text = "Back"
+flat = true
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

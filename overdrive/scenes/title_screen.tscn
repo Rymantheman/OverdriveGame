@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://cn3hvmhn5e4tt"]
+
+[ext_resource type="FontFile" uid="uid://m6rkmjku6q2u" path="res://assets/fonts/Dusty-DYO4D.ttf" id="1_fgkus"]
+[ext_resource type="Script" uid="uid://d1sfvnqg4lus8" path="res://scripts/title_screen.gd" id="1_sa3yf"]
+[ext_resource type="PackedScene" uid="uid://ddvanuuxrfal7" path="res://scenes/options_menu.tscn" id="2_s4lrb"]
+[ext_resource type="PackedScene" uid="uid://bnvav0rr8ipfx" path="res://scenes/about_screen.tscn" id="3_mgrm8"]
+[ext_resource type="PackedScene" uid="uid://dc6j7jgq5entv" path="res://scenes/powerup_guide_screen.tscn" id="4_dc4i4"]
+
+[sub_resource type="Gradient" id="Gradient_s4lrb"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sa3yf"]
+gradient = SubResource("Gradient_s4lrb")
+fill_from = Vector2(0.4858757, 0.47457626)
+fill_to = Vector2(0.19774011, 0.02259887)
+
+[node name="Title Screen" type="Control" unique_id=661164605]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sa3yf")
+
+[node name="OptionsMenu" parent="." unique_id=1791639687 instance=ExtResource("2_s4lrb")]
+unique_name_in_owner = true
+process_mode = 2
+visible = false
+layout_mode = 1
+
+[node name="AboutScreen" parent="." unique_id=2070885599 instance=ExtResource("3_mgrm8")]
+unique_name_in_owner = true
+visible = false
+z_index = 20
+layout_mode = 0
+
+[node name="PGuideScreen" parent="." unique_id=518968551 instance=ExtResource("4_dc4i4")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1029667135]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 64.0
+offset_right = 1074.0
+offset_bottom = 209.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 120
+text = "OVERDRIVE"
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1563382792]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 245.0
+offset_right = 880.0
+offset_bottom = 598.0
+
+[node name="Continue" type="Button" parent="Buttons" unique_id=861972627]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 84
+text = "Continue"
+flat = true
+
+[node name="New Game" type="Button" parent="Buttons" unique_id=708314381]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 84
+text = "New Game"
+flat = true
+
+[node name="Options" type="Button" parent="Buttons" unique_id=631263013]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 84
+text = "Options"
+flat = true
+
+[node name="VersionLabel" type="Label" parent="." unique_id=673281310]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 592.0
+offset_right = 1147.0
+offset_bottom = 623.0
+theme_override_constants/line_spacing = 12
+theme_override_fonts/font = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 25
+text = "Vers. 1.0.0"
+
+[node name="NamesLabel" type="Label" parent="." unique_id=485704702]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 624.0
+offset_right = 1148.0
+offset_bottom = 649.0
+theme_override_constants/line_spacing = 12
+theme_override_fonts/font = ExtResource("1_fgkus")
+theme_override_font_sizes/font_size = 20
+text = "Ryan Triplett, Benjamin Martens, Logan Sydzyik"
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1989187023]
+z_index = -1
+position = Vector2(576, 316)
+scale = Vector2(19, 10.875)
+texture = SubResource("GradientTexture2D_sa3yf")
+
+[connection signal="pressed" from="Buttons/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Buttons/New Game" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Buttons/Options" to="." method="_on_options_pressed"]

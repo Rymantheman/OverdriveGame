@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://ddvanuuxrfal7"]
+
+[ext_resource type="Script" uid="uid://bwfle7jygxnyq" path="res://scripts/options_menu.gd" id="1_ijpji"]
+[ext_resource type="FontFile" uid="uid://m6rkmjku6q2u" path="res://assets/fonts/Dusty-DYO4D.ttf" id="1_liyum"]
+
+[sub_resource type="Gradient" id="Gradient_s4lrb"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_liyum"]
+gradient = SubResource("Gradient_s4lrb")
+fill_from = Vector2(0.4858757, 0.47457626)
+fill_to = Vector2(0.19774011, 0.02259887)
+
+[node name="OptionsMenu" type="Control" unique_id=1791639687]
+z_index = 15
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ijpji")
+
+[node name="OptionsLabel" type="Label" parent="." unique_id=436724804]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 56.0
+offset_right = 1050.0
+offset_bottom = 201.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_liyum")
+theme_override_font_sizes/font_size = 120
+text = "OPTIONS"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=2053102658]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 240.0
+offset_right = 1029.0
+offset_bottom = 593.0
+
+[node name="About" type="Button" parent="Buttons" unique_id=968559366]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_liyum")
+theme_override_font_sizes/font_size = 84
+text = "About"
+flat = true
+
+[node name="PowerupGuide" type="Button" parent="Buttons" unique_id=920130738]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_liyum")
+theme_override_font_sizes/font_size = 84
+text = "Powerup Guide"
+flat = true
+
+[node name="Back" type="Button" parent="Buttons" unique_id=732827255]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("1_liyum")
+theme_override_font_sizes/font_size = 84
+text = "Back"
+flat = true
+
+[node name="VersionLabel" type="Label" parent="." unique_id=1526722097]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 592.0
+offset_right = 1147.0
+offset_bottom = 623.0
+theme_override_fonts/font = ExtResource("1_liyum")
+theme_override_font_sizes/font_size = 25
+text = "Vers. 1.0.0"
+
+[node name="NamesLabel" type="Label" parent="." unique_id=611737257]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 624.0
+offset_right = 1148.0
+offset_bottom = 649.0
+theme_override_fonts/font = ExtResource("1_liyum")
+theme_override_font_sizes/font_size = 20
+text = "Ryan Triplett, Benjamin Martens, Logan Sydzyik"
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1711934952]
+z_index = -1
+position = Vector2(576, 316)
+scale = Vector2(19, 10.875)
+texture = SubResource("GradientTexture2D_liyum")
+
+[connection signal="pressed" from="Buttons/About" to="." method="_on_about_pressed"]
+[connection signal="pressed" from="Buttons/PowerupGuide" to="." method="_on_powerup_guide_pressed"]
+[connection signal="pressed" from="Buttons/Back" to="." method="_on_back_pressed"]
