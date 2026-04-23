@@ -2,20 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b7gaapck3x2ay" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="TileSet" uid="uid://o85pen8i48jt" path="res://assets/all tiles.tres" id="2_jyhfs"]
-[ext_resource type="PackedScene" path="res://scenes/spawner.tscn" id="2_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://cel2fpwuiqtac" path="res://scenes/spawner.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://doabi0wfe8lmv" path="res://scenes/player.tscn" id="3_tbgi4"]
 
 [node name="Main" type="Node2D" unique_id=1854026727 groups=["enemy"]]
 script = ExtResource("1_sugp2")
-
-[node name="Player" parent="." unique_id=978757114 instance=ExtResource("3_tbgi4")]
-position = Vector2(57, 51)
-
-[node name="Spawner" parent="." unique_id=1842159568 instance=ExtResource("2_tbgi4")]
-
-[node name="Enemies" type="Node" parent="." unique_id=2111590998]
-
-[node name="Bullets" type="Node" parent="." unique_id=1588751640]
 
 [node name="World Layers" type="Control" parent="." unique_id=1753516180]
 layout_mode = 3
@@ -40,3 +31,12 @@ tile_set = ExtResource("2_jyhfs")
 
 [node name="Detail_2" type="TileMapLayer" parent="World Layers" unique_id=2023162170 groups=["tiles"]]
 texture_filter = 1
+
+[node name="Player" parent="." unique_id=978757114 instance=ExtResource("3_tbgi4")]
+position = Vector2(57, 51)
+
+[node name="Spawner" parent="." unique_id=1842159568 instance=ExtResource("2_tbgi4")]
+
+[node name="Enemies" type="Node" parent="." unique_id=2111590998]
+
+[node name="Bullets" type="Node" parent="." unique_id=1588751640]
