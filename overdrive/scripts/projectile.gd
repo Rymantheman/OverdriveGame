@@ -16,7 +16,8 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 func _on_projectile_hitbox_area_entered(area: Area2D) -> void:
-	if not area.get_parent().is_in_group("projectile"):
-		if area.get_parent().is_in_group("enemies"):
-			area.get_parent().health -= damage
-			queue_free()
+	#BUG: Some shots do not apply damage even when they hit, I believe because of get_parent() being an inefficient function
+	#TODO: Apply damage in another way
+	if area.get_parent().is_in_group("enemy"):
+		area.get_parent().take_damage(5)
+		print(area.get_parent().current_health)

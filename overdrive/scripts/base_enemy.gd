@@ -15,7 +15,7 @@ var current_health: float
 var player: CharacterBody2D
 var knockback_velocity: Vector2 = Vector2.ZERO
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $EnemySprite
 
 func _ready() -> void:
 	current_health = max_health
@@ -43,7 +43,7 @@ func apply_knockback(impulse: Vector2) -> void:
 
 func flash_on_damage() -> void:
 	sprite.modulate = Color.WHITE * 3.0
-	await get_tree().create_timer(0.08).timeout
+	await get_tree().create_timer(0.15).timeout
 	sprite.modulate = Color.WHITE
 
 func die() -> void: #TODO: Add death animation - blood splattering?? 

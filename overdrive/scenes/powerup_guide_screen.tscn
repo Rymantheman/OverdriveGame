@@ -98,7 +98,7 @@ texture = SubResource("AtlasTexture_u7a2t")
 
 [node name="4" type="Sprite2D" parent="." unique_id=1970774737]
 texture_filter = 1
-position = Vector2(992, 264)
+position = Vector2(992, 263)
 scale = Vector2(16, 17.226)
 texture = SubResource("AtlasTexture_xdxik")
 
@@ -123,9 +123,9 @@ text = "Overdrive"
 
 [node name="PLabel1" type="Label" parent="." unique_id=432276652]
 layout_mode = 0
-offset_left = 650.0
+offset_left = 644.0
 offset_top = 386.0
-offset_right = 840.0
+offset_right = 834.0
 offset_bottom = 421.0
 theme_override_constants/outline_size = 12
 theme_override_fonts/font = ExtResource("3_mqbaw")
@@ -145,10 +145,10 @@ text = "Invincible"
 
 [node name="PLabel2" type="Label" parent="." unique_id=1188541911]
 layout_mode = 0
-offset_left = 928.0
-offset_top = 387.0
-offset_right = 1118.0
-offset_bottom = 422.0
+offset_left = 913.0
+offset_top = 386.0
+offset_right = 1103.0
+offset_bottom = 421.0
 theme_override_constants/outline_size = 12
 theme_override_fonts/font = ExtResource("3_mqbaw")
 theme_override_font_sizes/font_size = 34
