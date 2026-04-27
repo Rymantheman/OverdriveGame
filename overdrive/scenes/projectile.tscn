@@ -27,8 +27,8 @@ radius = 2.0
 height = 18.0
 
 [node name="Projectile" type="CharacterBody2D" unique_id=260486896 groups=["projectile"]]
-collision_layer = 4
-collision_mask = 2
+collision_layer = 2
+collision_mask = 12
 script = ExtResource("1_e7peq")
 
 [node name="ProjectileSprite" type="AnimatedSprite2D" parent="." unique_id=716302166]

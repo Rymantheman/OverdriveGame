@@ -8,7 +8,12 @@
 [ext_resource type="Texture2D" uid="uid://t00w0fabmhxq" path="res://assets/progress-bar-frame.png" id="5_tuyoq"]
 [ext_resource type="FontFile" uid="uid://3bt2skyc5npo" path="res://assets/fonts/rads.ttf" id="7_fjrip"]
 [ext_resource type="Texture2D" uid="uid://c3rkqico0ty0u" path="res://assets/healthbars.png" id="7_smehm"]
-[ext_resource type="PackedScene" uid="uid://cn3hvmhn5e4tt" path="res://scenes/title_screen.tscn" id="9_ur7pv"]
+[ext_resource type="PackedScene" uid="uid://cn3hvmhn5e4tt" path="res://scenes/UI/title_screen.tscn" id="9_ur7pv"]
+[ext_resource type="AudioStream" uid="uid://nfxbg65irq0e" path="res://assets/sfx/nuke siren.mp3" id="10_y4r1p"]
+[ext_resource type="AudioStream" uid="uid://4ojlpmfmsiyy" path="res://assets/sfx/g_riff.mp3" id="11_d2wvv"]
+[ext_resource type="AudioStream" uid="uid://dahiee00djavi" path="res://assets/sfx/metal hit.mp3" id="12_f1ej7"]
+[ext_resource type="AudioStream" uid="uid://ca3uwlul6pwud" path="res://assets/sfx/guitar strum.mp3" id="13_oprun"]
+[ext_resource type="AudioStream" uid="uid://dlhltjirf1yao" path="res://assets/sfx/shooting star.mp3" id="14_a8ls1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
 atlas = ExtResource("1_4flbx")
@@ -58,6 +63,7 @@ atlas = ExtResource("7_smehm")
 region = Rect2(33, 37, 80, 9)
 
 [node name="Player" type="CharacterBody2D" unique_id=978757114 groups=["player"]]
+collision_mask = 13
 script = ExtResource("1_onrkg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1158598745]
@@ -72,7 +78,6 @@ animation = &"This is it for now"
 shape = SubResource("CapsuleShape2D_4flbx")
 
 [node name="Player Hitbox" type="Area2D" parent="." unique_id=1141880827]
-collision_layer = 2
 collision_mask = 2
 
 [node name="PlayerHitboxBox" type="CollisionShape2D" parent="Player Hitbox" unique_id=531252712]
@@ -243,6 +248,27 @@ step = 0.001
 value = 1.0
 texture_under = SubResource("AtlasTexture_ur7pv")
 texture_progress = SubResource("AtlasTexture_y4r1p")
+
+[node name="SFX" type="Node" parent="." unique_id=251067161]
+
+[node name="NukeSiren" type="AudioStreamPlayer" parent="SFX" unique_id=184583166]
+stream = ExtResource("10_y4r1p")
+volume_db = 0.1
+bus = &"SFX"
+
+[node name="BGMusic" type="AudioStreamPlayer" parent="SFX" unique_id=815515209]
+stream = ExtResource("11_d2wvv")
+autoplay = true
+parameters/looping = true
+
+[node name="INV" type="AudioStreamPlayer" parent="SFX" unique_id=1932202936]
+stream = ExtResource("12_f1ej7")
+
+[node name="OD" type="AudioStreamPlayer" parent="SFX" unique_id=274150374]
+stream = ExtResource("13_oprun")
+
+[node name="FR" type="AudioStreamPlayer" parent="SFX" unique_id=1261553634]
+stream = ExtResource("14_a8ls1")
 
 [connection signal="timeout" from="OverdriveTimer" to="." method="_on_overdrive_timer_timeout"]
 [connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]

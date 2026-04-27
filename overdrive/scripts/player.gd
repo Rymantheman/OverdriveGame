@@ -10,13 +10,13 @@ var num_powerups_active: int = 0
 
 var temp_health = 0
 
-# References to timer nodes
+### POWERUP TIMERS ###
 @onready var overdrive_timer: Timer = $OverdriveTimer
 @onready var invincible_timer: Timer = $InvincibleTimer
 @onready var firerate_timer: Timer = $FirerateTimer
 @onready var nuke_timer: Timer = $NukeTimer
 
-# Reference to UI Elements
+### PROGRESS BARS ###
 @onready var healthbar: TextureProgressBar = %HealthBar
 @onready var overdrive_bar: TextureProgressBar = %OverdriveBar
 @onready var invincible_bar: TextureProgressBar = %InvincibleBar
@@ -25,7 +25,15 @@ var temp_health = 0
 @onready var nuke_warning: Label = %NukeWarning
 
 @onready var title_screen: Control = %TitleScreen
- 
+
+
+### AUDIO ###
+@onready var nuke_siren: AudioStreamPlayer = $SFX/NukeSiren
+@onready var bg_music: AudioStreamPlayer = $"SFX/BGMusic"
+@onready var inv_sound: AudioStreamPlayer = $SFX/INV
+@onready var od_sound: AudioStreamPlayer = $SFX/OD
+@onready var fr_sound: AudioStreamPlayer = $SFX/FR
+
 var bullet = preload("res://scenes/projectile.tscn")
 
 # Mapping which powerups are active
@@ -63,6 +71,8 @@ func _ready() -> void:
 	# Show title screen
 	title_screen.visible = true
 	get_tree().paused = true
+	bg_music.play()
+	
 	
 func _process(delta: float) -> void:
 	pass
@@ -106,6 +116,7 @@ func apply_powerup(powerup_type: String):
 				overdrive_timer.start()
 				print("OVERDRIVE ACTIVE: speed increased to ", speed)
 				num_powerups_active += 1
+				od_sound.play()
 			else:
 				# Restarts the timer
 				overdrive_timer.start()
@@ -118,6 +129,7 @@ func apply_powerup(powerup_type: String):
 				invincible_timer.start()
 				print("INVINCIBLE ACTIVE: health increased to ", health)
 				num_powerups_active += 1
+				inv_sound.play()
 			else:
 				# Restarts the timer
 				invincible_timer.start()
@@ -127,6 +139,7 @@ func apply_powerup(powerup_type: String):
 				firerate_timer.start()
 				print("FIRERATE ACTIVE: Firerate increased to ", fire_rate)
 				num_powerups_active += 1
+				fr_sound.play()
 			else:
 				# Restarts the timer
 				firerate_timer.start()
@@ -137,6 +150,7 @@ func apply_powerup(powerup_type: String):
 				show_nuke_warning()
 				print("NUKE DEPLOYED: Everyone will soon be dead.")
 				num_powerups_active += 1
+				nuke_siren.play()
 			else:
 				# Cannot reactivate a nuke
 				print("Nuke already active")

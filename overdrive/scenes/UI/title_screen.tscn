@@ -2,9 +2,9 @@
 
 [ext_resource type="FontFile" uid="uid://m6rkmjku6q2u" path="res://assets/fonts/Dusty-DYO4D.ttf" id="1_fgkus"]
 [ext_resource type="Script" uid="uid://d1sfvnqg4lus8" path="res://scripts/title_screen.gd" id="1_sa3yf"]
-[ext_resource type="PackedScene" uid="uid://ddvanuuxrfal7" path="res://scenes/options_menu.tscn" id="2_s4lrb"]
-[ext_resource type="PackedScene" uid="uid://bnvav0rr8ipfx" path="res://scenes/about_screen.tscn" id="3_mgrm8"]
-[ext_resource type="PackedScene" uid="uid://dc6j7jgq5entv" path="res://scenes/powerup_guide_screen.tscn" id="4_dc4i4"]
+[ext_resource type="PackedScene" uid="uid://ddvanuuxrfal7" path="res://scenes/UI/options_menu.tscn" id="2_s4lrb"]
+[ext_resource type="PackedScene" uid="uid://bnvav0rr8ipfx" path="res://scenes/UI/about_screen.tscn" id="3_mgrm8"]
+[ext_resource type="PackedScene" uid="uid://dc6j7jgq5entv" path="res://scenes/UI/powerup_guide_screen.tscn" id="4_dc4i4"]
 
 [sub_resource type="Gradient" id="Gradient_s4lrb"]
 

@@ -121,17 +121,6 @@ theme_override_fonts/font = ExtResource("3_mqbaw")
 theme_override_font_sizes/font_size = 34
 text = "Overdrive"
 
-[node name="PLabel1" type="Label" parent="." unique_id=432276652]
-layout_mode = 0
-offset_left = 644.0
-offset_top = 386.0
-offset_right = 834.0
-offset_bottom = 421.0
-theme_override_constants/outline_size = 12
-theme_override_fonts/font = ExtResource("3_mqbaw")
-theme_override_font_sizes/font_size = 34
-text = "Firerate"
-
 [node name="PLabel4" type="Label" parent="." unique_id=173604198]
 layout_mode = 0
 offset_left = 368.0
@@ -142,6 +131,17 @@ theme_override_constants/outline_size = 12
 theme_override_fonts/font = ExtResource("3_mqbaw")
 theme_override_font_sizes/font_size = 34
 text = "Invincible"
+
+[node name="PLabel1" type="Label" parent="." unique_id=432276652]
+layout_mode = 0
+offset_left = 644.0
+offset_top = 385.0
+offset_right = 834.0
+offset_bottom = 420.0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_mqbaw")
+theme_override_font_sizes/font_size = 34
+text = "Firerate"
 
 [node name="PLabel2" type="Label" parent="." unique_id=1188541911]
 layout_mode = 0

@@ -51,6 +51,8 @@ func die() -> void: #TODO: Add death animation - blood splattering??
 	queue_free()
 	
 func die_fire() -> void: # TODO: Add firey death animation
+	sprite.modulate = Color.RED
+	await get_tree().create_timer(0.5).timeout
 	queue_free()
 
 #func drop_xp() -> void:
