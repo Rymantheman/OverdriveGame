@@ -64,6 +64,7 @@ region = Rect2(33, 37, 80, 9)
 
 [node name="Player" type="CharacterBody2D" unique_id=978757114 groups=["player"]]
 collision_mask = 13
+motion_mode = 1
 script = ExtResource("1_onrkg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1158598745]
@@ -78,6 +79,7 @@ animation = &"This is it for now"
 shape = SubResource("CapsuleShape2D_4flbx")
 
 [node name="Player Hitbox" type="Area2D" parent="." unique_id=1141880827]
+collision_layer = 2
 collision_mask = 2
 
 [node name="PlayerHitboxBox" type="CollisionShape2D" parent="Player Hitbox" unique_id=531252712]
@@ -254,7 +256,6 @@ texture_progress = SubResource("AtlasTexture_y4r1p")
 [node name="NukeSiren" type="AudioStreamPlayer" parent="SFX" unique_id=184583166]
 stream = ExtResource("10_y4r1p")
 volume_db = 0.1
-bus = &"SFX"
 
 [node name="BGMusic" type="AudioStreamPlayer" parent="SFX" unique_id=815515209]
 stream = ExtResource("11_d2wvv")

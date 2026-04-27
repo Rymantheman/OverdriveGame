@@ -11,11 +11,15 @@ class_name BaseEnemy extends CharacterBody2D
 @export var damage: float = 5.0
 @export var xp_value: int = 1
 
+var fire_cd: float = 2.0
+
 var current_health: float
 var player: CharacterBody2D
 var knockback_velocity: Vector2 = Vector2.ZERO
 
 @onready var sprite: AnimatedSprite2D = $EnemySprite
+
+var bullet = preload("res://scenes/projectile.tscn")
 
 func _ready() -> void:
 	current_health = max_health
@@ -25,6 +29,16 @@ func _physics_process(delta: float) -> void:
 	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 400 * delta)
 	velocity = _get_move_velocity() + knockback_velocity
 	move_and_slide()
+	fire_cd -= delta
+	if fire_cd <= 0.0:
+		fire_cd = 2.5
+		var tmpBullet = bullet.instantiate()
+		tmpBullet.position = position
+		tmpBullet.rotation = position.angle_to_point(player.position)
+		tmpBullet.velocity = Vector2(1, 0).rotated(position.angle_to_point(player.position)) * 100
+		tmpBullet.damage = 5
+		tmpBullet.team = "enemy"
+		get_parent().add_child(tmpBullet)
 
 func _get_move_velocity() -> Vector2:
 	if not player:

@@ -4,7 +4,9 @@ var health = 100
 var max_health = 100
 var speed = 150
 var bullet_speed = 400
-var fire_rate = 10 #TODO: Implement firerate
+var fire_rate = 5 #TODO: Implement firerate
+
+var fire_cd = 0.0
 
 var num_powerups_active: int = 0
 
@@ -78,11 +80,13 @@ func _process(delta: float) -> void:
 	pass
 	
 func _physics_process(delta: float) -> void:
+	fire_cd -= delta
 	healthbar.value = float(health) / float(max_health)
 	handle_powerup_bars()
-	if Input.is_action_just_pressed("Click"):
+	if Input.is_action_pressed("Click") and fire_cd <= 0.0:
 		# TODO: Use different bullet sprite
 		# TODO: Implement a shooting cooldown
+		fire_cd = 1.0 / fire_rate
 		var tmpBullet = bullet.instantiate()
 		tmpBullet.position = position
 		tmpBullet.rotation = position.angle_to_point(get_global_mouse_position())
@@ -137,6 +141,7 @@ func apply_powerup(powerup_type: String):
 			if not active_powerups["firerate"]:
 				active_powerups["firerate"] = true
 				firerate_timer.start()
+				fire_rate += fire_rate
 				print("FIRERATE ACTIVE: Firerate increased to ", fire_rate)
 				num_powerups_active += 1
 				fr_sound.play()
@@ -172,6 +177,7 @@ func _on_invincible_timer_timeout() -> void:
 
 func _on_firerate_timer_timeout() -> void:
 	active_powerups["firerate"] = false
+	fire_rate /= 2
 	print("FIRERATE DEACTIVATED")
 	num_powerups_active -= 1
 
